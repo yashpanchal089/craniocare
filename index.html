@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CranioCareByJalpa | CranioSacral Therapy - Smart NFC Business Card</title>
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="CranioCareByJalpa | CranioSacral Therapy - Jalpa Gohel">
+  <meta name="description" content="Gentle. Effective. Holistic Healing for All Ages. CranioSacral Therapy in Thakur Village, Kandivali East, Mumbai. 1-Click WhatsApp, Call & vCard Save.">
+  <meta name="theme-color" content="#4a533e">
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CranioCareByJalpa - CranioSacral Therapy">
+  <meta property="og:description" content="Gentle. Effective. Holistic Healing for All Ages. Effective for babies, children, adults & the elderly. Tap to connect & save contact.">
+  <meta property="og:image" content="assets/logo.png">
+
+  <!-- Apple Web App & PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CranioCareByJalpa">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Dynamic QR Code Generator Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+
+  <!-- Ambient Light Mesh Background -->
+  <div class="bg-mesh"></div>
+
+  <!-- Main Mobile-Friendly Viewport -->
+  <div class="app-viewport">
+
+    <!-- Top Action Nav & Banner -->
+    <header class="card-header">
+      <div class="header-banner">
+        <div class="banner-overlay"></div>
+        <div class="banner-pattern"></div>
+
+        <!-- NFC Active Pulse Chip -->
+        <div class="nfc-badge" title="Tap with any NFC-enabled smartphone">
+          <span class="nfc-pulse-dot"></span>
+          <span>NFC Ready</span>
+        </div>
+
+        <!-- Quick Share Icon Top Right -->
+        <button class="share-top-btn" id="headerShareBtn" title="Share Digital Card" aria-label="Share Digital Card">
+          <i class="ri-share-forward-line"></i>
+        </button>
+      </div>
+
+      <!-- Practitioner & Clinic Profile Header -->
+      <div class="profile-section">
+        <div class="avatar-wrapper">
+          <img src="assets/logo.png" alt="CranioCareByJalpa Logo" class="profile-avatar" id="profileAvatar">
+          <span class="verified-badge" title="Holistic CranioSacral Practitioner"><i class="ri-verified-badge-fill"></i></span>
+        </div>
+
+        <h1 class="clinic-title">
+          <span class="title-primary">CranioCare</span><span class="title-accent">ByJalpa</span>
+        </h1>
+
+        <h2 class="doctor-name">Jalpa Gohel</h2>
+        <p class="doctor-qualifications">CranioSacral Therapy Practitioner</p>
+        <p class="doctor-designations"><i class="ri-map-pin-line"></i> Thakur Village, Kandivali East, Mumbai</p>
+
+        <!-- Specialization Badges -->
+        <div class="specialty-pills-row">
+          <span class="badge-pill sage"><i class="ri-hand-heart-line"></i> Gentle Touch</span>
+          <span class="badge-pill gold"><i class="ri-parent-line"></i> All Ages &amp; Babies</span>
+          <span class="badge-pill sage"><i class="ri-mental-health-line"></i> Pain &amp; Stress Relief</span>
+        </div>
+
+        <!-- Motto Banner -->
+        <div class="motto-banner">
+          <span>Gentle</span>
+          <span class="motto-dot">•</span>
+          <span>Effective</span>
+          <span class="motto-dot">•</span>
+          <span>Holistic Healing</span>
+        </div>
+
+        <!-- Tagline Quote Callout -->
+        <div class="tagline-quote-box">
+          <i class="ri-double-quotes-l"></i>
+          <span>Gentle. Effective. Holistic Healing for All Ages.</span>
+        </div>
+
+        <!-- Rating & Trust Badge -->
+        <div class="trust-badge">
+          <div class="stars">
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+          </div>
+          <span class="rating-text"><strong>5.0</strong> (Trusted Holistic Care)</span>
+        </div>
+
+        <!-- Quick Connect 5-Button Action Grid -->
+        <div class="quick-connect-grid">
+          <a href="tel:+918451965740" class="connect-action-btn call" id="btnCall" title="Call +91 84519 65740">
+            <div class="icon-box"><i class="ri-phone-fill"></i></div>
+            <span>Call</span>
+          </a>
+          <a href="https://wa.me/918451965740?text=Hello%20Jalpa%20ji,%20I%20visited%20your%20Digital%20Card%20and%20would%20like%20to%20inquire%20about%20a%20CranioSacral%20Therapy%20session." target="_blank" class="connect-action-btn whatsapp" id="btnWhatsapp" title="WhatsApp Message">
+            <div class="icon-box"><i class="ri-whatsapp-fill"></i></div>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://www.instagram.com/craniocarebyjalpa" target="_blank" class="connect-action-btn instagram" id="btnInstagram" title="Instagram @CranioCareByJalpa">
+            <div class="icon-box"><i class="ri-instagram-fill"></i></div>
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.threads.net/@craniocarebyjalpa" target="_blank" class="connect-action-btn threads" id="btnThreads" title="Threads @CranioCareByJalpa">
+            <div class="icon-box"><i class="ri-threads-line"></i></div>
+            <span>Threads</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Thakur+Village+Kandivali+East+Mumbai" target="_blank" class="connect-action-btn directions" id="btnDirections" title="Location: Thakur Village, Kandivali East">
+            <div class="icon-box"><i class="ri-map-pin-2-fill"></i></div>
+            <span>Location</span>
+          </a>
+        </div>
+
+        <!-- Big Primary CTA: Add to Phonebook (vCard) -->
+        <button class="btn-primary-vcard" id="btnDownloadVcard">
+          <i class="ri-user-add-line"></i>
+          <span>Save to Phonebook</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="card-tabs" id="cardTabs" aria-label="Card Navigation Tabs">
+      <button class="tab-btn active" data-tab="share-qr" aria-label="QR Code & Sharing">
+        <i class="ri-qr-code-line"></i>
+        <span>Share</span>
+      </button>
+      <button class="tab-btn" data-tab="about" aria-label="About CranioSacral Therapy">
+        <i class="ri-user-heart-line"></i>
+        <span>About</span>
+      </button>
+      <button class="tab-btn" data-tab="treatments" aria-label="Therapy Focus Areas">
+        <i class="ri-leaf-line"></i>
+        <span>Therapies</span>
+      </button>
+      <button class="tab-btn" data-tab="ailments" aria-label="Conditions Helped">
+        <i class="ri-shield-cross-line"></i>
+        <span>Conditions</span>
+      </button>
+      <button class="tab-btn" data-tab="social" aria-label="Social Channels">
+        <i class="ri-share-line"></i>
+        <span>Social</span>
+      </button>
+      <button class="tab-btn" data-tab="reviews" aria-label="What People Say">
+        <i class="ri-chat-smile-2-line"></i>
+        <span>Reviews</span>
+      </button>
+    </nav>
+
+    <!-- Tab Content Panels Container -->
+    <main class="tabs-container">
+
+      <!-- ==========================================
+           TAB 1: SHARE & QR CODE
+           ========================================== -->
+      <section class="tab-panel active" id="tab-share-qr">
+        <div class="qr-showcase-card">
+          <div class="qr-header">
+            <span class="qr-tag"><i class="ri-scan-2-line"></i> Scan or Tap NFC</span>
+            <h3>Digital NFC Card QR Code</h3>
+            <p>Scan with any smartphone camera or tap your NFC card to instantly access and save this CranioCareByJalpa profile.</p>
+          </div>
+
+          <!-- Dynamic QR Canvas Container -->
+          <div class="qr-box">
+            <div id="qrCanvasContainer"></div>
+            <div class="qr-badge">
+              <i class="ri-smartphone-line"></i> Works seamlessly on iPhone &amp; Android
+            </div>
+          </div>
+
+          <!-- QR Actions -->
+          <div class="qr-actions">
+            <button class="btn-secondary-action" id="btnDownloadQr">
+              <i class="ri-download-2-line"></i>
+              <span>Download QR</span>
+            </button>
+            <button class="btn-secondary-action" id="btnCopyCardLink">
+              <i class="ri-file-copy-line"></i>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct WhatsApp Share Input -->
+        <div class="whatsapp-share-card">
+          <div class="ws-header">
+            <i class="ri-whatsapp-fill ws-icon"></i>
+            <div>
+              <h4>Share Card via WhatsApp</h4>
+              <p>Forward this digital card directly to any phone number</p>
+            </div>
+          </div>
+          <form class="ws-form" id="whatsappShareForm">
+            <div class="input-with-country">
+              <span class="country-code">+91</span>
+              <input type="tel" id="targetWhatsAppNumber" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required maxlength="10">
+            </div>
+            <button type="submit" class="btn-send-whatsapp">
+              <i class="ri-send-plane-fill"></i> Send on WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <!-- NFC & Offline Helper Box -->
+        <div class="nfc-instruction-box">
+          <i class="ri-broadcast-line"></i>
+          <div>
+            <h5>NFC Tap Feature</h5>
+            <p>Hold this NFC card against the back of any compatible smartphone to open automatically. If NFC is switched off, simply scan the QR code above.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 2: ABOUT CRANIOSACRAL THERAPY & PRACTITIONER
+           ========================================== -->
+      <section class="tab-panel" id="tab-about">
+        <!-- Holistic Bio -->
+        <div class="info-block">
+          <div class="block-title">
+            <i class="ri-hand-heart-line"></i>
+            <h3>About CranioCareByJalpa</h3>
+          </div>
+          <p class="about-bio-text">
+            <strong>CranioCareByJalpa</strong> offers gentle, non-invasive <strong>CranioSacral Therapy</strong> led by <strong>Jalpa Gohel</strong>. Using light-touch manual techniques, CranioSacral Therapy releases deep tensions in the body to relieve pain, calm the nervous system, and restore natural healing.
+          </p>
+          <p class="about-bio-text">
+            The gentle nature of CranioSacral Therapy means it is particularly effective for <strong>all ages</strong> — including <strong>babies &amp; children</strong>, expectant mothers, working adults, and <strong>the elderly</strong>.
+          </p>
+
+          <!-- Key Highlights List -->
+          <div class="qualification-grid">
+            <div class="qual-item">
+              <i class="ri-sparkling-2-line"></i>
+              <span>Gentle, Light-Touch &amp; Non-Invasive</span>
+            </div>
+            <div class="qual-item">
+              <i class="ri-parent-line"></i>
+              <span>Safe for Babies, Children &amp; Seniors</span>
+            </div>
+            <div class="qual-item">
+              <i class="ri-heart-pulse-line"></i>
+              <span>Natural Pain &amp; Tension Release</span>
+            </div>
+            <div class="qual-item">
+              <i class="ri-mental-health-line"></i>
+              <span>Deep Nervous System &amp; Sleep Restoration</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Who It Helps -->
+        <div class="info-block">
+          <div class="block-title">
+            <i class="ri-compass-3-line"></i>
+            <h3>What CranioSacral Therapy Supports</h3>
+          </div>
+          <div class="journey-timeline">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-year">ALL AGES</span>
+              <div class="timeline-title">Babies &amp; Children</div>
+              <p class="timeline-desc">Gentle support for infant colic, sleep comfort, and natural developmental balance.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-year">ADULTS</span>
+              <div class="timeline-title">Pain, Stress &amp; Sports Recovery</div>
+              <p class="timeline-desc">Targeted relief for neck, back, shoulder pain, sciatica, migraines, RSI, and work-related strain.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-year">WOMEN</span>
+              <div class="timeline-title">Pregnancy &amp; Gynae Wellness</div>
+              <p class="timeline-desc">Supportive holistic care for pregnancy-related discomfort, fertility, and PMS balance.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-year">SENIORS</span>
+              <div class="timeline-title">Elderly Comfort &amp; Mobility</div>
+              <p class="timeline-desc">Soothing, zero-force sessions for arthritis, chronic pain, stiffness, and overall well-being.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clinic Details & Location -->
+        <div class="info-block">
+          <div class="block-title">
+            <i class="ri-building-line"></i>
+            <h3>Practice Information &amp; Contact</h3>
+          </div>
+          <div class="detail-rows">
+            <div class="detail-row">
+              <span class="row-label"><i class="ri-time-line"></i> Sessions:</span>
+              <span class="row-value">By Prior Appointment</span>
+            </div>
+            <div class="detail-row">
+              <span class="row-label"><i class="ri-phone-line"></i> Phone:</span>
+              <span class="row-value"><a href="tel:+918451965740">+91 84519 65740</a></span>
+            </div>
+            <div class="detail-row">
+              <span class="row-label"><i class="ri-whatsapp-line"></i> WhatsApp:</span>
+              <span class="row-value"><a href="https://wa.me/918451965740" target="_blank">+91 84519 65740</a></span>
+            </div>
+            <div class="detail-row">
+              <span class="row-label"><i class="ri-map-pin-line"></i> Location:</span>
+              <span class="row-value">Thakur Village, Kandivali East, Mumbai</span>
+            </div>
+          </div>
+
+          <!-- Quick Directions Box -->
+          <div class="map-action-card">
+            <div class="map-info">
+              <h4>Visit in Kandivali East</h4>
+              <p>Thakur Village, Kandivali East, Mumbai</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Thakur+Village+Kandivali+East+Mumbai" target="_blank" class="btn-open-map">
+              <i class="ri-navigation-line"></i> Open Map
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 3: THERAPIES & FOCUS AREAS
+           ========================================== -->
+      <section class="tab-panel" id="tab-treatments">
+        <div class="treatments-header">
+          <h3>CranioSacral Therapy Focus Areas</h3>
+          <p>Gentle, effective, holistic healing tailored for every stage of life</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-filter-box">
+          <i class="ri-search-line"></i>
+          <input type="text" id="treatmentSearchInput" placeholder="Search therapies (e.g., Migraine, Sciatica, Infant Colic, Pregnancy)...">
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="category-tags-row" id="treatmentFilterRow">
+          <button class="filter-tag-btn active" data-filter="all">All Focus Areas</button>
+          <button class="filter-tag-btn" data-filter="pain">Pain &amp; Spine</button>
+          <button class="filter-tag-btn" data-filter="neuro">Stress &amp; Migraine</button>
+          <button class="filter-tag-btn" data-filter="women">Women &amp; Infant</button>
+          <button class="filter-tag-btn" data-filter="systemic">Systemic Care</button>
+        </div>
+
+        <!-- Treatments Injected List -->
+        <div class="treatments-grid" id="treatmentsList">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 4: CONDITIONS HELPED
+           ========================================== -->
+      <section class="tab-panel" id="tab-ailments">
+        <div class="ailments-header">
+          <h3>What Can CranioSacral Therapy Help With?</h3>
+          <p>A great variety of conditions supported naturally for all ages</p>
+        </div>
+
+        <!-- Search Bar for Conditions -->
+        <div class="search-filter-box">
+          <i class="ri-search-line"></i>
+          <input type="text" id="ailmentSearchInput" placeholder="Search conditions (e.g., Back Pain, Migraine, IBS, Colic)...">
+        </div>
+
+        <!-- Conditions Grid -->
+        <div class="ailments-grid" id="ailmentsGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Consultation Callout -->
+        <div class="ailment-highlight-box">
+          <h4>Looking for natural healing &amp; relief?</h4>
+          <p>Book a gentle CranioSacral Therapy consultation with Jalpa Gohel to discuss your specific needs.</p>
+          <a href="https://wa.me/918451965740?text=Hello%20Jalpa%20ji,%20I%20would%20like%20to%20book%20a%20CranioSacral%20Therapy%20session." target="_blank" class="btn-ailment-consult">
+            <i class="ri-whatsapp-line"></i> Book on WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 5: SOCIAL & CHANNELS
+           ========================================== -->
+      <section class="tab-panel" id="tab-social">
+        <div class="social-panel-header">
+          <h3>Connect with CranioCareByJalpa</h3>
+          <p>Follow updates, wellness insights, and book your session directly</p>
+        </div>
+
+        <div class="social-links-grid">
+          <!-- WhatsApp Direct -->
+          <a href="https://wa.me/918451965740?text=Hello%20Jalpa%20ji,%20I%20would%20like%20to%20book%20a%20CranioSacral%20Therapy%20session." target="_blank" class="social-tile whatsapp">
+            <div class="social-icon"><i class="ri-whatsapp-line"></i></div>
+            <div class="social-meta">
+              <span class="platform">WhatsApp Appointment</span>
+              <span class="handle">+91 84519 65740</span>
+            </div>
+            <i class="ri-arrow-right-up-line arrow"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/craniocarebyjalpa" target="_blank" class="social-tile instagram">
+            <div class="social-icon"><i class="ri-instagram-line"></i></div>
+            <div class="social-meta">
+              <span class="platform">Instagram</span>
+              <span class="handle">@CranioCareByJalpa</span>
+            </div>
+            <i class="ri-arrow-right-up-line arrow"></i>
+          </a>
+
+          <!-- Threads -->
+          <a href="https://www.threads.net/@craniocarebyjalpa" target="_blank" class="social-tile threads">
+            <div class="social-icon"><i class="ri-threads-line"></i></div>
+            <div class="social-meta">
+              <span class="platform">Threads</span>
+              <span class="handle">@CranioCareByJalpa</span>
+            </div>
+            <i class="ri-arrow-right-up-line arrow"></i>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/search/top?q=Jalpa%20Gohel" target="_blank" class="social-tile facebook">
+            <div class="social-icon"><i class="ri-facebook-circle-fill"></i></div>
+            <div class="social-meta">
+              <span class="platform">Facebook</span>
+              <span class="handle">Jalpa Gohel</span>
+            </div>
+            <i class="ri-arrow-right-up-line arrow"></i>
+          </a>
+
+          <!-- Google Maps Location -->
+          <a href="https://www.google.com/maps/search/?api=1&query=Thakur+Village+Kandivali+East+Mumbai" target="_blank" class="social-tile maps">
+            <div class="social-icon"><i class="ri-map-pin-line"></i></div>
+            <div class="social-meta">
+              <span class="platform">Location</span>
+              <span class="handle">Thakur Village, Kandivali East, Mumbai</span>
+            </div>
+            <i class="ri-arrow-right-up-line arrow"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 6: WHAT PEOPLE SAY (REVIEWS)
+           ========================================== -->
+      <section class="tab-panel" id="tab-reviews">
+        <div class="reviews-header">
+          <div class="review-stats">
+            <h2>5.0</h2>
+            <div class="stars">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+            </div>
+            <span>What People Say</span>
+          </div>
+
+          <button class="btn-write-review" id="btnOpenReviewModal">
+            <i class="ri-edit-2-line"></i> Share Review
+          </button>
+        </div>
+
+        <div class="reviews-list" id="testimonialsList">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Viral Client Magnet Banner (Agency Lead Magnet) -->
+    <div class="viral-agency-banner">
+      <div class="agency-content">
+        <i class="ri-sparkling-fill"></i>
+        <div>
+          <h4>Want a Smart NFC Card for your Clinic?</h4>
+          <p>Developed by Mahant Software</p>
+        </div>
+      </div>
+      <a href="https://card.mahantsoftware.com/" target="_blank" class="btn-get-card">
+        View Mahant Card <i class="ri-arrow-right-line"></i>
+      </a>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="bottom-action-bar">
+      <button class="bar-btn secondary" id="bottomShareBtn">
+        <i class="ri-share-forward-line"></i>
+        <span>Share Card</span>
+      </button>
+      <button class="bar-btn primary" id="bottomSaveBtn">
+        <i class="ri-user-add-line"></i>
+        <span>Save Contact</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- Review Modal Popup -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Share Your Healing Experience</h3>
+        <button class="close-modal" id="closeReviewModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="reviewForm">
+        <div class="form-group">
+          <label for="reviewName">Your Full Name</label>
+          <input type="text" id="reviewName" placeholder="e.g. Meera Shah" required>
+        </div>
+        <div class="form-group">
+          <label for="reviewTreatment">Condition / Therapy Focus</label>
+          <input type="text" id="reviewTreatment" placeholder="e.g. Neck & Back Pain / Migraine / Stress" required>
+        </div>
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="star-rating-select" id="starRatingSelect">
+            <i class="ri-star-fill active" data-rating="1"></i>
+            <i class="ri-star-fill active" data-rating="2"></i>
+            <i class="ri-star-fill active" data-rating="3"></i>
+            <i class="ri-star-fill active" data-rating="4"></i>
+            <i class="ri-star-fill active" data-rating="5"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reviewFeedback">Your Feedback</label>
+          <textarea id="reviewFeedback" rows="3" placeholder="Share your CranioSacral Therapy experience with Jalpa..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit-review">Submit Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Popover -->
+  <div class="toast-notice" id="toastNotice">
+    <i class="ri-checkbox-circle-fill"></i>
+    <span id="toastMessage">Action completed successfully</span>
+  </div>
+
+  <!-- App Logic Engine -->
+  <script src="app.js?v=1.0"></script>
+</body>
+</html>
