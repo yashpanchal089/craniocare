@@ -88,24 +88,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     ],
 
-    // Exact Conditions Helped List from Flyer
+    // Symptoms & Conditions Helped
     ailments: [
-      { name: "Back / Neck / Shoulder Pain", icon: "ri-body-scan-line" },
-      { name: "Sciatica / Frozen Shoulder", icon: "ri-walk-line" },
-      { name: "Tennis / Golfers Elbow / Sports Injuries", icon: "ri-trophy-line" },
-      { name: "Whiplash / Stress / Arthritis", icon: "ri-mental-health-line" },
-      { name: "Repetitive Strain Injury", icon: "ri-hand-heart-line" },
-      { name: "Problems arising through pregnancy", icon: "ri-women-line" },
-      { name: "Chronic Fatigue / ME / MS", icon: "ri-battery-low-line" },
-      { name: "Work related injuries", icon: "ri-briefcase-line" },
-      { name: "Knee / Ankle / Foot Pain", icon: "ri-footprint-line" },
-      { name: "Migraine / Headaches", icon: "ri-thunderstorms-line" },
-      { name: "Hay Fever / Asthma", icon: "ri-windy-line" },
-      { name: "Carpal Tunnel Syndrome", icon: "ri-hand-coin-line" },
-      { name: "Infant Colic", icon: "ri-parent-line" },
-      { name: "Acute / Chronic pain", icon: "ri-heart-pulse-line" },
-      { name: "Gynae Problems - Fertility, PMS", icon: "ri-sparkling-line" },
-      { name: "Digestive Problems, IBS, Colitis, Crohns", icon: "ri-leaf-line" }
+      { name: "Headaches & Migraines", icon: "ri-thunderstorms-line" },
+      { name: "Stress, Anxiety & Overwhelm", icon: "ri-mental-health-line" },
+      { name: "Sleep Disorders & Insomnia", icon: "ri-moon-clear-line" },
+      { name: "Neck Pain & Stiffness", icon: "ri-body-scan-line" },
+      { name: "Dizziness & Vertigo", icon: "ri-refresh-line" },
+      { name: "Concussion & Post-Trauma", icon: "ri-brain-line" },
+      { name: "TMJ Disorders & Jaw Pain", icon: "ri-emotion-unhappy-line" },
+      { name: "Chronic Pain Conditions", icon: "ri-heart-pulse-line" },
+      { name: "Sinus Congestion & Allergies", icon: "ri-windy-line" },
+      { name: "Digestive Issues (IBS, Bloating, Constipation)", icon: "ri-leaf-line" },
+      { name: "Fatigue & Burnout", icon: "ri-battery-low-line" },
+      { name: "Postural Imbalances", icon: "ri-walk-line" },
+      { name: "ADHD & Learning Challenges", icon: "ri-lightbulb-line" },
+      { name: "Emotional Release & Trauma Recovery", icon: "ri-hand-heart-line" },
+      { name: "Menstrual Pain, PMS & Hormonal Imbalances", icon: "ri-women-line" },
+      { name: "Overall Well-Being & Relaxation", icon: "ri-sparkling-line" }
     ],
 
     // Patient Testimonials ("What People Say")
