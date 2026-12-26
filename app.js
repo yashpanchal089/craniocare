@@ -102,13 +102,77 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
 
+  // 1.1 Multi-Language Support Engine
+  const translations = window.CRANIOCARE_TRANSLATIONS || {};
+  let currentLang = localStorage.getItem('craniocare_lang') || 'en';
+  if (!translations[currentLang]) currentLang = 'en';
+
+  function getT() {
+    return translations[currentLang] || translations.en || {};
+  }
+
+  function applyLanguage(lang) {
+    if (!translations[lang]) lang = 'en';
+    currentLang = lang;
+    localStorage.setItem('craniocare_lang', lang);
+    document.documentElement.lang = lang;
+
+    const t = getT();
+
+    // Update static text nodes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        el.innerText = t[key];
+      }
+    });
+
+    // Update rich HTML nodes
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (t[key] !== undefined) {
+        el.innerHTML = t[key];
+      }
+    });
+
+    // Update input placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (t[key] !== undefined) {
+        el.setAttribute('placeholder', t[key]);
+      }
+    });
+
+    // Update dynamic lists
+    if (Array.isArray(t.therapies)) {
+      profile.treatments = t.therapies;
+    }
+    if (Array.isArray(t.ailments)) {
+      profile.ailments = t.ailments;
+    }
+
+    renderTreatments();
+    const searchInput = document.getElementById('ailmentSearchInput');
+    renderAilments(searchInput ? searchInput.value : '');
+    renderTestimonials();
+  }
+
+  const languageSelect = document.getElementById('languageSelect');
+  if (languageSelect) {
+    languageSelect.value = currentLang;
+    languageSelect.addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+  }
+
   // 2. Load Any Saved User Testimonials from localStorage
+  let userTestimonials = [];
   const savedTestimonials = localStorage.getItem('craniocare_patient_reviews');
   if (savedTestimonials) {
     try {
       const parsed = JSON.parse(savedTestimonials);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        profile.testimonials = [...parsed, ...profile.testimonials];
+        userTestimonials = parsed;
       }
     } catch (e) {
       console.warn("Could not load stored reviews", e);
@@ -294,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="therapy-dropdown-content">
             ${t.paragraphs.map(p => `<p class="treatment-desc">${p}</p>`).join('')}
             <a href="https://wa.me/${profile.phoneClean}?text=Hello%20Jalpa%20ji,%20I%20am%20interested%20in%20*${encodeURIComponent(t.name)}*." target="_blank" class="treatment-inquire-link">
-              <span>Inquire on WhatsApp</span>
+              <span>${getT().btnInquireWa || 'Inquire on WhatsApp'}</span>
               <i class="ri-arrow-right-line"></i>
             </a>
           </div>
@@ -339,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filtered.length === 0) {
       ailmentsContainer.innerHTML = `
         <div style="grid-column: span 2; text-align:center; padding: 20px; color: #565e4c; font-size: 13px;">
-          No conditions matched "${searchTerm}". Please reach out on WhatsApp to discuss how CranioSacral Therapy can help.
+          ${getT().conditionsEmpty || 'No conditions matched your search. Please reach out on WhatsApp to discuss how CranioSacral Therapy can help.'}
         </div>
       `;
       return;
@@ -366,22 +430,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const testimonialsContainer = document.getElementById('testimonialsList');
   function renderTestimonials() {
     if (!testimonialsContainer) return;
-    testimonialsContainer.innerHTML = profile.testimonials.map(t => `
+    const t = getT();
+    const defaultReview = {
+      author: t.defaultReviewAuthor || profile.testimonials[0].author,
+      treatment: t.defaultReviewTreat || profile.testimonials[0].treatment,
+      text: t.defaultReviewText || profile.testimonials[0].text,
+      rating: 5
+    };
+    const allReviews = [...userTestimonials, defaultReview];
+
+    testimonialsContainer.innerHTML = allReviews.map(item => `
       <div class="review-card">
         <div class="review-card-head">
           <div>
-            <h4 class="reviewer-name">${t.author}</h4>
-            <span class="reviewer-treatment"><i class="ri-hand-heart-line"></i> ${t.treatment}</span>
+            <h4 class="reviewer-name">${item.author}</h4>
+            <span class="reviewer-treatment"><i class="ri-hand-heart-line"></i> ${item.treatment}</span>
           </div>
           <div class="stars">
-            ${Array(t.rating).fill('<i class="ri-star-fill"></i>').join('')}
+            ${Array(item.rating).fill('<i class="ri-star-fill"></i>').join('')}
           </div>
         </div>
-        <p class="review-card-body">${t.text}</p>
+        <p class="review-card-body">${item.text}</p>
       </div>
     `).join('');
   }
-  renderTestimonials();
+  applyLanguage(currentLang);
 
   // 8. Download VCF (vCard Contact File)
   function downloadVCard() {
@@ -557,7 +630,7 @@ document.addEventListener('DOMContentLoaded', () => {
           rating: selectedRating
         };
 
-        profile.testimonials.unshift(newReview);
+        userTestimonials.unshift(newReview);
         renderTestimonials();
 
         try {
@@ -570,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         reviewForm.reset();
         reviewModal.classList.remove('open');
-        showToast('Thank you! Your feedback has been posted.');
+        showToast(getT().toastReview || 'Thank you! Your feedback has been posted.');
       }
     });
   }
