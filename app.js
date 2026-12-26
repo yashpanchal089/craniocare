@@ -20,71 +20,54 @@ document.addEventListener('DOMContentLoaded', () => {
     facebookUrl: "https://www.facebook.com/search/top?q=Jalpa%20Gohel",
     cardUrl: window.location.href.split('#')[0].split('?')[0],
 
-    // Therapy Focus Areas Catalog
+    // Therapies Catalog (Ordered 1 to 4)
     treatments: [
       {
-        id: "spine-neck-shoulder",
-        category: "pain",
-        name: "Back, Neck & Shoulder Pain Relief",
-        icon: "ri-body-scan-line",
-        desc: "Gentle light-touch CranioSacral release to ease deep muscular tension, stiffness, and spinal restriction in the neck, shoulders, and lower back.",
-        badge: "Pain & Spine"
+        id: "craniosacral-therapy",
+        num: 1,
+        name: "CranioSacral Therapy",
+        icon: "ri-hand-heart-line",
+        image: "assets/therapy-cranio.jpg",
+        paragraphs: [
+          "A gentle, hands-on therapy using precise, light-touch movements over muscles, tendons and soft tissue. CranioSacral Therapy works with the body's nervous system, encouraging relaxation, releasing tension and supporting the body's natural healing processes.",
+          "It can help support people experiencing pain, restricted movement, stress and tension, helping the body return towards a more comfortable state of balance.",
+          "A gentle approach, working with your body rather than against it."
+        ]
       },
       {
-        id: "sciatica-frozen-shoulder",
-        category: "pain",
-        name: "Sciatica & Frozen Shoulder",
-        icon: "ri-walk-line",
-        desc: "Targeted non-invasive support to calm nerve compression, restore joint mobility, and relieve radiating sciatic or shoulder discomfort.",
-        badge: "Mobility"
+        id: "visceral-massage-therapy",
+        num: 2,
+        name: "Visceral Massage Therapy",
+        icon: "ri-drop-line",
+        image: "assets/therapy-visceral.jpg",
+        paragraphs: [
+          "A gentle, specialised treatment designed to support the body's natural lymphatic drainage, encourage fluid movement and reduce feelings of puffiness and heaviness.",
+          "May also help support circulation, immune function and tissue recovery.",
+          "Helping you feel lighter, more comfortable and relaxed."
+        ]
       },
       {
-        id: "sports-rsi",
-        category: "pain",
-        name: "Sports Injuries & Repetitive Strain",
-        icon: "ri-flashlight-line",
-        desc: "Holistic recovery for Tennis/Golfers Elbow, work-related injuries, Repetitive Strain Injury (RSI), Carpal Tunnel Syndrome, and knee/ankle/foot pain.",
-        badge: "Injury Rehab"
+        id: "breath-work-therapy",
+        num: 3,
+        name: "Breath Work Therapy",
+        icon: "ri-windy-line",
+        image: "assets/therapy-breathwork.jpg",
+        paragraphs: [
+          "Personalised breathwork sessions designed to help you manage stress, reduce anxiety, improve sleep and regulate your nervous system.",
+          "Learn simple, effective breathing techniques to support emotional wellbeing, build resilience and feel more balanced in everyday life.",
+          "Breathe better. Feel better. Live better."
+        ]
       },
       {
-        id: "migraine-stress",
-        category: "neuro",
-        name: "Migraine, Headaches & Stress",
-        icon: "ri-mental-health-line",
-        desc: "Calms the central nervous system to reduce the frequency and intensity of migraines, tension headaches, whiplash effects, and daily stress.",
-        badge: "Nervous System"
-      },
-      {
-        id: "chronic-fatigue-pain",
-        category: "neuro",
-        name: "Chronic Fatigue, ME/MS & Chronic Pain",
-        icon: "ri-battery-low-line",
-        desc: "Deeply restorative sessions supporting energy levels, sleep quality, and gentle relief from acute or chronic pain, ME, MS, and arthritis.",
-        badge: "Restorative"
-      },
-      {
-        id: "pregnancy-gynae",
-        category: "women",
-        name: "Pregnancy & Women's Wellness",
-        icon: "ri-women-line",
-        desc: "Safe, nurturing care for discomfort arising through pregnancy as well as gynaecological concerns including fertility support and PMS.",
-        badge: "Women's Care"
-      },
-      {
-        id: "infant-colic-pediatric",
-        category: "women",
-        name: "Infant Colic & Pediatric Care",
-        icon: "ri-parent-line",
-        desc: "Ultra-gentle CranioSacral Therapy tailored for babies and children to soothe infant colic, restlessness, and support healthy development.",
-        badge: "Babies & Kids"
-      },
-      {
-        id: "respiratory-digestive",
-        category: "systemic",
-        name: "Digestive & Respiratory Balance",
-        icon: "ri-leaf-line",
-        desc: "Holistic support for digestive problems (IBS, Colitis, Crohn's) and respiratory sensitivities including Hay Fever and Asthma.",
-        badge: "Systemic"
+        id: "guided-meditation-therapy",
+        num: 4,
+        name: "Guided Meditation Therapy",
+        icon: "ri-moon-clear-line",
+        image: "assets/therapy-meditation.jpg",
+        paragraphs: [
+          "Calm, soothing guided meditation sessions designed to quiet a busy mind, release emotional tension and bring deep inner stillness.",
+          "Whether you are new to meditation or looking to deepen your practice, each session gently guides you toward mental clarity, restful sleep and everyday peace."
+        ]
       }
     ],
 
@@ -289,73 +272,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Render Therapies Focus Areas Catalog
+  // 5. Render Therapies Dropdown Accordion
   const treatmentsContainer = document.getElementById('treatmentsList');
-  function renderTreatments(filterCategory = 'all', searchTerm = '') {
+  function renderTreatments() {
     if (!treatmentsContainer) return;
 
-    const term = searchTerm.trim().toLowerCase();
-    const filtered = profile.treatments.filter(t => {
-      const matchesCategory = filterCategory === 'all' || t.category === filterCategory;
-      const matchesSearch = !term ||
-        t.name.toLowerCase().includes(term) ||
-        t.desc.toLowerCase().includes(term) ||
-        t.badge.toLowerCase().includes(term);
-      return matchesCategory && matchesSearch;
-    });
-
-    if (filtered.length === 0) {
-      treatmentsContainer.innerHTML = `
-        <div style="text-align:center; padding: 24px; color: #565e4c; font-size: 13px;">
-          <i class="ri-search-eye-line" style="font-size: 32px; color: #4a533e; display:block; margin-bottom: 6px;"></i>
-          No therapy focus areas found matching "${searchTerm}".
-        </div>
-      `;
-      return;
-    }
-
-    treatmentsContainer.innerHTML = filtered.map(t => `
-      <div class="treatment-card" data-category="${t.category}">
-        <div class="treatment-icon-wrap">
-          <i class="${t.icon}"></i>
-        </div>
-        <div class="treatment-info">
-          <div class="treatment-title-row">
+    treatmentsContainer.innerHTML = profile.treatments.map(t => `
+      <div class="therapy-accordion-card" id="therapy-${t.id}">
+        <button type="button" class="therapy-accordion-head" aria-expanded="false">
+          <div class="therapy-head-left">
+            <span class="therapy-num-badge">${t.num}</span>
+            <div class="treatment-icon-wrap">
+              <i class="${t.icon}"></i>
+            </div>
             <h4 class="treatment-name">${t.name}</h4>
-            <span class="treatment-category-badge">${t.badge}</span>
           </div>
-          <p class="treatment-desc">${t.desc}</p>
-          <a href="https://wa.me/${profile.phoneClean}?text=Hello%20Jalpa%20ji,%20I%20am%20interested%20in%20CranioSacral%20Therapy%20for%20*${encodeURIComponent(t.name)}*." target="_blank" class="treatment-inquire-link">
-            <span>Inquire on WhatsApp</span>
-            <i class="ri-arrow-right-line"></i>
-          </a>
+          <i class="ri-arrow-down-s-line therapy-chevron"></i>
+        </button>
+        <div class="therapy-accordion-body">
+          <img src="${t.image}" alt="${t.name}" class="therapy-dropdown-img" loading="lazy">
+          <div class="therapy-dropdown-content">
+            ${t.paragraphs.map(p => `<p class="treatment-desc">${p}</p>`).join('')}
+            <a href="https://wa.me/${profile.phoneClean}?text=Hello%20Jalpa%20ji,%20I%20am%20interested%20in%20*${encodeURIComponent(t.name)}*." target="_blank" class="treatment-inquire-link">
+              <span>Inquire on WhatsApp</span>
+              <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
         </div>
       </div>
     `).join('');
+
+    // Accordion toggle click handler
+    const accordionHeads = treatmentsContainer.querySelectorAll('.therapy-accordion-head');
+    accordionHeads.forEach(head => {
+      head.addEventListener('click', () => {
+        const card = head.closest('.therapy-accordion-card');
+        const isOpen = card.classList.contains('open');
+
+        // Close all cards
+        treatmentsContainer.querySelectorAll('.therapy-accordion-card').forEach(c => {
+          c.classList.remove('open');
+          const btn = c.querySelector('.therapy-accordion-head');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked card if it wasn't already open
+        if (!isOpen) {
+          card.classList.add('open');
+          head.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
   }
   renderTreatments();
-
-  // Treatment Category Filter Buttons
-  const filterBtns = document.querySelectorAll('#treatmentFilterRow .filter-tag-btn');
-  let currentTreatmentCategory = 'all';
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentTreatmentCategory = btn.getAttribute('data-filter');
-      const searchInput = document.getElementById('treatmentSearchInput');
-      renderTreatments(currentTreatmentCategory, searchInput ? searchInput.value : '');
-    });
-  });
-
-  // Treatment Search Input
-  const treatmentSearchInput = document.getElementById('treatmentSearchInput');
-  if (treatmentSearchInput) {
-    treatmentSearchInput.addEventListener('input', (e) => {
-      renderTreatments(currentTreatmentCategory, e.target.value);
-    });
-  }
 
   // 6. Render Conditions Grid
   const ailmentsContainer = document.getElementById('ailmentsGrid');

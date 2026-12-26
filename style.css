@@ -1261,6 +1261,96 @@ body {
   gap: 6px;
 }
 
+/* Therapy Accordion Dropdowns */
+.therapy-accordion-card {
+  background: #ffffff;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.therapy-accordion-card.open {
+  border-color: var(--sage-500);
+  box-shadow: 0 6px 20px rgba(74, 83, 62, 0.12);
+}
+
+.therapy-accordion-head {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.therapy-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.therapy-num-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sage-700);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.therapy-chevron {
+  font-size: 20px;
+  color: var(--sage-700);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.therapy-accordion-card.open .therapy-chevron {
+  transform: rotate(180deg);
+}
+
+.therapy-accordion-body {
+  display: none;
+  border-top: 1px solid var(--surface-border);
+  background: var(--sage-50);
+  animation: fadeIn 0.25s ease forwards;
+}
+
+.therapy-accordion-card.open .therapy-accordion-body {
+  display: block;
+}
+
+.therapy-dropdown-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.therapy-dropdown-content {
+  padding: 14px;
+}
+
+.therapy-dropdown-content .treatment-desc {
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-dark);
+}
+
 /* ==========================================================================
    TAB 4: CONDITIONS HELPED
    ========================================================================== */
